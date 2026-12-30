@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPPSC RO/ARO Smart Prep Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <h1>🎯 UPPSC RO/ARO TARGET DASHBOARD</h1>
+            <p>Smart Auto-Tracking • 60 Hindi + 140 GS Strategy</p>
+        </div>
+        <div class="header-controls">
+            <div class="progress-wrapper">
+                <div class="progress-text">
+                    <span>Syllabus Progress</span>
+                    <span id="overall-percent">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="overall-bar"></div>
+                </div>
+            </div>
+            <button class="btn btn-theme" onclick="toggleTheme()">🌓 Theme</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Active Focus Hero Card -->
+        <section class="focus-card">
+            <div class="focus-info">
+                <span class="badge badge-fire">🔥 ABHI KYA PADHNA HAI (ACTIVE TOPIC)</span>
+                <h2 id="active-topic-title">Loading...</h2>
+                <p id="active-topic-desc">Loading strategy...</p>
+            </div>
+            <div class="focus-actions">
+                <button class="btn btn-outline" onclick="openNotesModal()">📖 Quick Notes</button>
+                <button class="btn btn-success" onclick="startTopicQuiz()">✅ Complete &amp; Auto-Jump Next →</button>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="switchTab('roadmap', this)">📚 Auto-Syllabus &amp; Current Affairs</button>
+            <button class="tab-btn" onclick="switchTab('timetable', this)">⏱️ Daily 7.5h Timetable &amp; Timer</button>
+            <button class="tab-btn" onclick="switchTab('analyzer', this)">📊 Mock Test &amp; Score Analyzer</button>
+            <button class="tab-btn" onclick="switchTab('loader', this)">📥 Load Custom PDF Data</button>
+        </nav>
+
+        <!-- TAB 1: Syllabus Roadmap & Current Affairs -->
+        <section id="tab-roadmap" class="tab-content active">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>🗺️ Sequential Syllabus Roadmap</h3>
+                        <span class="badge badge-hindi">Auto-Unlocks Next Topic</span>
+                    </div>
+                    <div id="roadmap-list"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>📰 Current Affairs 2026 (PDF Hub)</h3>
+                        <span class="badge badge-gs">Feb 2026 – Dec 2026</span>
+                    </div>
+                    <p class="helper-text">Har mahine ke PDF notes padhein aur quiz pass karke agla mahina unlock karein:</p>
+                    <div class="ca-grid" id="ca-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: Daily Timetable & Subject Timer -->
+        <section id="tab-timetable" class="tab-content">
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>⏱️ Subject Study Timer</h3>
+                    </div>
+                    <div class="input-group">
+                        <label for="timer-subject-select">Subject Chunein:</label>
+                        <select id="timer-subject-select" onchange="setTimerPreset()">
+                            <option value="150">Core GS (2.5 Hours Target)</option>
+                            <option value="90">General Hindi (1.5 Hours Target)</option>
+                            <option value="90">Current Affairs + UP Special (1.5 Hours)</option>
+                            <option value="60">Reasoning &amp; Maths (1 Hour)</option>
+                            <option value="60">Daily Recap &amp; Error Log (1 Hour)</option>
+                        </select>
+                    </div>
+                    <div class="timer-box">
+                        <div id="timer-label" class="timer-label">Core GS (2.5 Hours Target)</div>
+                        <div id="timer-display" class="timer-display">02:30:00</div>
+                        <div class="timer-controls">
+                            <button class="btn btn-primary" onclick="startTimer()">▶️ Start</button>
+                            <button class="btn btn-outline" onclick="pauseTimer()">⏸️ Pause</button>
+                            <button class="btn btn-outline" onclick="resetTimer()">🔄 Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>📅 Ideal 7.5-Hour Daily Routine</h3>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Slot</th>
+                                <th>Subject</th>
+                                <th>Focus Strategy</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>2.5 Hrs</strong><br><small>Subah</small></td>
+                                <td>Core GS (History/Geo/Sci)</td>
+                                <td>Topic padhein + turant Ghatnachakra PYQ lagayein.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1.5 Hrs</strong><br><small>Dopahar</small></td>
+                                <td>General Hindi (6 Topics)</td>
+                                <td>Roz 40 shabd yaad karein (Target: 55+/60).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1.5 Hrs</strong><br><small>Shaam</small></td>
+                                <td>Current Affairs + UP Special</td>
+                                <td>Feb–Dec 2026 PDF one-liners + Census/Agri.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1.0 Hr</strong><br><small>Raat</small></td>
+                                <td>Reasoning &amp; Maths</td>
+                                <td>12–15 fixed questions ki daily practice.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>1.0 Hr</strong><br><small>Night</small></td>
+                                <td>Daily Recap &amp; Error Log</td>
+                                <td>Jo galat hua use dobara revise karein.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: Score & Negative Marking Analyzer -->
+        <section id="tab-analyzer" class="tab-content">
+            <div class="card analyzer-card">
+                <div class="card-header">
+                    <h3>📊 UPPSC RO/ARO Prelims Score &amp; Negative Marking Analyzer</h3>
+                </div>
+                <p class="helper-text">UPPSC Pattern: <strong>GS (140 Marks) + Hindi (60 Marks) = 200 Marks</strong> | Negative Marking: <strong>1/3 (0.33)</strong></p>
+
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label for="gs-right">GS Sahi Sawal (140 mein se):</label>
+                        <input type="number" id="gs-right" min="0" max="140" placeholder="e.g., 85">
+                    </div>
+                    <div class="input-group">
+                        <label for="gs-wrong">GS Galat Sawal (Negative 1/3):</label>
+                        <input type="number" id="gs-wrong" min="0" max="140" placeholder="e.g., 21">
+                    </div>
+                    <div class="input-group">
+                        <label for="hindi-right">Hindi Sahi Sawal (60 mein se):</label>
+                        <input type="number" id="hindi-right" min="0" max="60" placeholder="e.g., 55">
+                    </div>
+                    <div class="input-group">
+                        <label for="hindi-wrong">Hindi Galat Sawal (Negative 1/3):</label>
+                        <input type="number" id="hindi-wrong" min="0" max="60" placeholder="e.g., 3">
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="analyzeScore()">🔍 Analyze My Score &amp; Get Improvement Plan</button>
+                <div id="score-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- TAB 4: Custom PDF / Notes Loader -->
+        <section id="tab-loader" class="tab-content">
+            <div class="card loader-card">
+                <div class="card-header">
+                    <h3>📥 Apne Syllabus ya Current Affairs PDF Ka Data Load Karein</h3>
+                </div>
+                <p class="helper-text">Apne PDF se topics ya monthly current affairs points copy karke yahan save karein—yeh aapke browser mein permanently save ho jayega:</p>
+
+                <div class="input-group">
+                    <label for="import-target">Kis Section Mein Add Karna Hai?</label>
+                    <select id="import-target">
+                        <option value="syllabus">Naya Syllabus Topic Jodein</option>
+                        <option value="ca">Current Affairs Month Notes Update Karein (Feb–Dec 2026)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="import-title">Topic / Month Title (e.g., "UP Budget 2026" ya "Feb 2026"):</label>
+                    <input type="text" id="import-title" placeholder="Title likhein...">
+                </div>
+
+                <div class="input-group">
+                    <label for="import-notes">PDF se Copy Kiye Gaye Points / Notes:</label>
+                    <textarea id="import-notes" rows="6" placeholder="Apne PDF ka text yahan paste karein..."></textarea>
+                </div>
+
+                <button class="btn btn-success" onclick="saveCustomData()">💾 Save to My Dashboard</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Notes & Quiz -->
+    <div id="action-modal" class="modal">
+        <div class="modal-content">
+            <div class="card-header">
+                <h3 id="modal-title">Topic Notes</h3>
+                <button class="btn btn-outline" onclick="closeModal()">✖</button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
